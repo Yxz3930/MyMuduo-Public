@@ -1,16 +1,13 @@
+file(GLOB SOURCES ${CMAKE_SOURCE_DIR}/src/timer/*.cpp)
 
-add_library(TimerLib 
-    STATIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/TimeStamp.cpp 
-    ${CMAKE_CURRENT_SOURCE_DIR}/Timer.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/TimeQueue.cpp
+add_library(TimerLib STATIC ${SOURCES})
+
+target_include_directories(TimerLib PUBLIC ${CMAKE_SOURCE_DIR}/include)
+
+target_link_libraries(TimerLib PRIVATE LoggerLib)
+
+# 只安装“目标” (库文件)，头文件已由根 CMakeLists.txt 统一安装。
+install(TARGETS TimerLib
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
 )
-
-target_include_directories(TimerLib PUBLIC .)
-
-target_include_directories(TimerLib PUBLIC 
-    ${CMAKE_SOURCE_DIR}/net/include    
-    ${CMAKE_SOURCE_DIR}/logger
-)
-
-target_link_libraries(TimerLib PRIVATE NetLib LoggerLib)

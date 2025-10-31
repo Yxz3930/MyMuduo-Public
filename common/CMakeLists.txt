@@ -1,11 +1,11 @@
 # 创建 CommonLib 静态库
-add_library(CommonLib STATIC ${CMAKE_CURRENT_SOURCE_DIR}/myutils.cpp)
-
+file(GLOB SOURCES ${CMAKE_SOURCE_DIR}/src/common/*.cpp)
+add_library(CommonLib STATIC ${SOURCES})
 # 指定 CommonLib 头文件目录
-target_include_directories(CommonLib PUBLIC .)
-target_include_directories(CommonLib 
-    PUBLIC
-    ${CMAKE_SOURCE_DIR}/logger
-)
-
+target_include_directories(CommonLib PRIVATE ${CMAKE_SOURCE_DIR}/include) # 对内查找
 target_link_libraries(CommonLib PRIVATE LoggerLib)
+
+install(TARGETS CommonLib
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+)
