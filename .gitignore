@@ -1,0 +1,9 @@
+# .gitignore
+build/
+logs/
+output/
+.vscode/
+chatRoom/
+lib/
+memoryPool/output
+
